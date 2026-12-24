@@ -18,30 +18,28 @@ base {
 
 repositories {
 	mavenCentral()
-	maven { url = uri("https://jitpack.io") }
 	maven { url = uri("https://maven.shedaniel.me/") } // Cloth Config
 	maven { url = uri("https://maven.terraformersmc.com/releases/") } // Mod Menu
 }
 
 dependencies {
 	minecraft(libs.minecraft)
-	mappings(libs.yarn)
-	modImplementation(libs.bundles.fabric)
+	implementation(libs.bundles.fabric)
 
-	modApi(libs.modmenu)
-	modApi(libs.rei)
-	modApi(libs.night.auto.config)
+	api(libs.modmenu)
+	api(libs.rei)
+	api(libs.cloth.config)
+	api(libs.architectury.api)
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_17
-	targetCompatibility = JavaVersion.VERSION_17
+	toolchain.languageVersion.set(JavaLanguageVersion.of(libs.versions.java.get().toInt()))
 
 	withSourcesJar()
 }
 
 loom {
-	accessWidenerPath = file("src/main/resources/reicollapsibleentries.accesswidener")
+	noIntermediateMappings()
 }
 
 tasks {
@@ -81,22 +79,22 @@ publisher {
 
 	versionType.set("release")
 	projectVersion.set(project.version.toString())
-	gameVersions.set(listOf("1.21"))
-	loaders.set(listOf("fabric", "quilt"))
+	gameVersions.set(listOf("26.3"))
+	loaders.set(listOf("fabric"))
 	curseEnvironment.set("client")
 
-	modrinthDepends.required("fabric-api", "night-auto-config")
+	modrinthDepends.required("fabric-api", "rei", "cloth-config", "architectury-api")
 	modrinthDepends.optional()
 	modrinthDepends.embedded()
 
-	curseDepends.required("fabric-api", "night-auto-config")
+	curseDepends.required("fabric-api", "roughly-enough-items", "cloth-config", "architectury-api")
 	curseDepends.optional()
 	curseDepends.embedded()
 
 	displayName.set("${display.name.get()} ${libs.versions.mod.get()} for ${display.loader.get()} ${display.version.get()}")
 
-	artifact.set(tasks.remapJar)
-	addAdditionalFile(tasks.remapSourcesJar)
+	artifact.set(tasks.jar)
+	addAdditionalFile(tasks.named("sourcesJar"))
 
 	changelog.set(file("CHANGELOG.md"))
 }

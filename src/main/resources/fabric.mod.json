@@ -30,17 +30,14 @@
       "band.kessokuteatime.reicollapsibleentries.config.modmenu.REICollapsibleEntriesModMenuIntegration"
     ]
   },
-  "mixins": [
-    "reicollapsibleentries.mixins.json"
-  ],
-  "accessWidener": "reicollapsibleentries.accesswidener",
-
   "depends": {
-    "fabricloader": "*",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": "1.21.x",
-    "roughlyenoughitems": "*",
-    "nightautoconfig": "*"
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "roughlyenoughitems": ">=26.3.825",
+    "cloth-config": ">=26.3.172",
+    "architectury": ">=22.0.0"
   },
   "suggests": {
   }

@@ -5,12 +5,12 @@ import me.shedaniel.rei.api.common.entry.type.EntryType;
 import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import band.kessokuteatime.reicollapsibleentries.core.ModPredicate;
-import net.minecraft.block.Blocks;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.Arrays;
 import java.util.List;
@@ -43,9 +43,9 @@ public class REIClientPlugin implements me.shedaniel.rei.api.client.plugins.REIC
             // Custom tags
             REICollapsibleEntries.CONFIG.get().customTags.forEach(tag ->
                     Optional.ofNullable(Identifier.tryParse(tag)).ifPresent(identifier -> {
-                        TagKey<Item> tagKey = TagKey.of(Registries.ITEM.getKey(), identifier);
-                        List<Item> items = Registries.ITEM.stream()
-                                .filter(item -> item.getDefaultStack().isIn(tagKey))
+                        TagKey<Item> tagKey = TagKey.create(net.minecraft.core.registries.Registries.ITEM, identifier);
+                        List<Item> items = BuiltInRegistries.ITEM.stream()
+                                .filter(item -> item.getDefaultInstance().is(tagKey))
                                 .toList();
 
                         if (!items.isEmpty()) {
@@ -135,27 +135,27 @@ public class REIClientPlugin implements me.shedaniel.rei.api.client.plugins.REIC
 
             // Enchanted books
             MC.buildCollection("enchanted_books")
-                    .predicate(ModPredicate.id(Registries.ITEM.getId(Items.ENCHANTED_BOOK)))
+                    .predicate(ModPredicate.id(BuiltInRegistries.ITEM.getKey(Items.ENCHANTED_BOOK)))
                     .register(registry);
 
             // Tipped arrows
             MC.buildCollection("tipped_arrows")
-                    .predicate(ModPredicate.id(Registries.ITEM.getId(Items.TIPPED_ARROW)))
+                    .predicate(ModPredicate.id(BuiltInRegistries.ITEM.getKey(Items.TIPPED_ARROW)))
                     .register(registry);
 
             // Paintings
             MC.buildCollection("paintings")
-                    .predicate(ModPredicate.id(Registries.ITEM.getId(Items.PAINTING)))
+                    .predicate(ModPredicate.id(BuiltInRegistries.ITEM.getKey(Items.PAINTING)))
                     .register(registry);
 
             // Goat horns
             MC.buildCollection("goat_horns")
-                    .predicate(ModPredicate.id(Registries.ITEM.getId(Items.GOAT_HORN)))
+                    .predicate(ModPredicate.id(BuiltInRegistries.ITEM.getKey(Items.GOAT_HORN)))
                     .register(registry);
 
             // Suspicious stews
             MC.buildCollection("suspicious_stews")
-                    .predicate(ModPredicate.id(Registries.ITEM.getId(Items.SUSPICIOUS_STEW)))
+                    .predicate(ModPredicate.id(BuiltInRegistries.ITEM.getKey(Items.SUSPICIOUS_STEW)))
                     .register(registry);
 
             // Banner patterns
@@ -170,7 +170,7 @@ public class REIClientPlugin implements me.shedaniel.rei.api.client.plugins.REIC
 
             // Minecarts
             MC.buildCollection("minecarts")
-                    .predicate(ModPredicate.idTrailing(Registries.ITEM.getId(Items.MINECART)))
+                    .predicate(ModPredicate.idTrailing(BuiltInRegistries.ITEM.getKey(Items.MINECART)))
                     .register(registry);
 
             // Potions
@@ -220,7 +220,7 @@ public class REIClientPlugin implements me.shedaniel.rei.api.client.plugins.REIC
 
             // Lights
             MC.buildCollection("blocks", "light")
-                    .predicate(ModPredicate.idTrailing(Registries.BLOCK.getId(Blocks.LIGHT)))
+                    .predicate(ModPredicate.idTrailing(BuiltInRegistries.BLOCK.getKey(Blocks.LIGHT)))
                     .register(registry);
 
             // ...

@@ -3,13 +3,13 @@ package band.kessokuteatime.reicollapsibleentries.core;
 import band.kessokuteatime.reicollapsibleentries.REICollapsibleEntries;
 import me.shedaniel.rei.api.client.registry.entry.CollapsibleEntryRegistry;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,15 +43,15 @@ public enum ModEntry {
     }
 
     public Identifier id(String... path) {
-        return Identifier.of(modid(), String.join("/", path));
+        return Identifier.fromNamespaceAndPath(modid(), String.join("/", path));
     }
 
     public Item item(String... paths) {
-        return Registries.ITEM.get(id(paths));
+        return BuiltInRegistries.ITEM.getValue(id(paths));
     }
 
     public TagKey<Item> itemTag(String... paths) {
-        return TagKey.of(RegistryKeys.ITEM, id(paths));
+        return TagKey.create(Registries.ITEM, id(paths));
     }
 
     public ItemStack stack(int count, String... paths) {
@@ -67,36 +67,36 @@ public enum ModEntry {
     }
 
     public boolean contains(@NotNull Item item) {
-        return contains(Registries.ITEM.getId(item));
+        return contains(BuiltInRegistries.ITEM.getKey(item));
     }
 
-    public Text name(String category, String... paths) {
+    public Component name(String category, String... paths) {
         return convertToTranslatableText(category, id(paths));
     }
 
     /**
-     * Gets a {@link Text} from the given {@link Identifier}, prefixed
+     * Gets a {@link Component} from the given {@link Identifier}, prefixed
      * with <code>"tag"</code>.
      *
      * @param paths The identifier's paths.
      * @return The tagged text.
      */
-    public Text nameTagged(String... paths) {
+    public Component nameTagged(String... paths) {
         return name("tagged", paths);
     }
 
     /**
-     * Gets a {@link Text} from the given {@link Identifier}, prefixed
+     * Gets a {@link Component} from the given {@link Identifier}, prefixed
      * with <code>"col"</code>.
      *
      * @param paths The identifier's paths.
      * @return The coled text.
      */
-    public Text nameCollection(String... paths) {
+    public Component nameCollection(String... paths) {
         return name("collection", paths);
     }
 
-    public ModPredicateBuilder build(Text name, String... paths) {
+    public ModPredicateBuilder build(Component name, String... paths) {
         return new ModPredicateBuilder(id(paths), name, ModPredicate.fail());
     }
 
@@ -125,8 +125,8 @@ public enum ModEntry {
         );
     }
 
-    public static Text convertToTranslatableText(String prefix, Identifier identifier) {
-        return Text.translatable(prefix + "." + identifier.getNamespace() + "." + String.join(".", identifier.getPath()));
+    public static Component convertToTranslatableText(String prefix, Identifier identifier) {
+        return Component.translatable(prefix + "." + identifier.getNamespace() + "." + String.join(".", identifier.getPath()));
     }
 
     /**

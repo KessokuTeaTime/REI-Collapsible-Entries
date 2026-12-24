@@ -2,23 +2,23 @@ package band.kessokuteatime.reicollapsibleentries.core;
 
 import me.shedaniel.rei.api.client.registry.entry.CollapsibleEntryRegistry;
 import me.shedaniel.rei.api.common.entry.EntryStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Predicate;
 
 public class ModPredicateBuilder {
     private final Identifier identifier;
-    private final Text name;
+    private final Component name;
     private final Predicate<EntryStack<?>> predicate;
 
-    ModPredicateBuilder(Identifier identifier, Text name, Predicate<EntryStack<?>> predicate) {
+    ModPredicateBuilder(Identifier identifier, Component name, Predicate<EntryStack<?>> predicate) {
         this.identifier = identifier;
         this.name = name;
         this.predicate = predicate;
     }
 
-    public ModPredicateBuilder name(Text name) {
+    public ModPredicateBuilder name(Component name) {
         return new ModPredicateBuilder(identifier, name, predicate);
     }
 

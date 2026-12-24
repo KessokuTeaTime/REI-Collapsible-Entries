@@ -2,9 +2,9 @@ package band.kessokuteatime.reicollapsibleentries.core;
 
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.entry.type.EntryType;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 
 import java.util.Arrays;
 import java.util.function.Function;
@@ -127,7 +127,7 @@ public interface ModPredicate extends Predicate<EntryStack<?>> {
 
 
     static Predicate<EntryStack<?>> tag(String... paths) {
-        return entryStack -> entryStack.getTagsFor().anyMatch(tag -> tag.id().getPath().equals(ModEntry.joinAll(paths)));
+        return entryStack -> entryStack.getTagsFor().anyMatch(tag -> tag.location().getPath().equals(ModEntry.joinAll(paths)));
     }
 
     static Predicate<EntryStack<?>> tag(TagKey<?> tagKey) {

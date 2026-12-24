@@ -8,21 +8,15 @@ You want it, don't you? **REI Collapsible Entries** adds some default quality-of
 
 ### Custom Tags
 
-You can configure custom tags to appear as entries in `/config/reicpllapsibleentries.toml`.
+Add tags to `config/reicollapsibleentries.json` or edit them in Mod Menu.
 
-```toml
-# A possible config structure
-customTags = [
-    "namespace:tag_path",
-    "namespace:tag_path"
-]
+```json
+{
+  "customTags": ["namespace:tag_path"]
+}
 ```
 
-> [!NOTE]
-> Via **[Mod Menu,](https://modrinth.com/mod/modmenu)** you can also configure the tags with an in-game GUI.
-
-> [!NOTE]
-> You can query an item's tag through command `/reicollapsibleentries tags` while holding the item. By clicking on the results (if any), you can also toggle the tag directly in a quick config screen.
+Hold an item and run `/reicollapsibleentries tags`. Click a tag to toggle it.
 
 ### Tags
 
