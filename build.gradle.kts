@@ -85,11 +85,11 @@ publisher {
 	loaders.set(listOf("fabric", "quilt"))
 	curseEnvironment.set("client")
 
-	modrinthDepends.required("fabric-api", "night-auto-config")
+	modrinthDepends.required("fabric-api", "rei", "night-auto-config")
 	modrinthDepends.optional()
 	modrinthDepends.embedded()
 
-	curseDepends.required("fabric-api", "night-auto-config")
+	curseDepends.required("fabric-api", "roughly-enough-items", "night-auto-config")
 	curseDepends.optional()
 	curseDepends.embedded()
 

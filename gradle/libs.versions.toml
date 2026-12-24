@@ -22,7 +22,7 @@ id-curseforge = "998439"
 # display
 display-name = "REI Collapsible Entries"
 display-loader = "Fabric"
-display-version = "1.20.x"
+display-version = "1.21.x"
 
 [libraries]
 minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft" }
